@@ -1,0 +1,58 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.pending-task {
+  background-color: #ffeb3b;
+}
+
+.completed-task {
+  background-color: #8bc34a;
+}
+
+.text-pending {
+  color: #f57c00;
+  font-weight: bold;
+}
+
+.text-completed {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.add-task {
+  margin: 20px 0;
+}
+
+.add-task input {
+  padding: 8px;
+  margin-right: 10px;
+  width: 300px;
+}
+
+.add-task button {
+  padding: 8px 16px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.add-task button:hover {
+  background-color: #45a049;
+}
+
+button {
+  margin: 0 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}

@@ -1,0 +1,70 @@
+<div>
+  <h2>Task Manager</h2>
+  
+  <!-- Add Task Form -->
+  <div class="add-task">
+    <input 
+      type="text" 
+      [(ngModel)]="newTaskName" 
+      placeholder="Enter new task"
+      (keyup.enter)="addTask()">
+    <button (click)="addTask()">Add Task</button>
+  </div>
+
+  <!-- Task List Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Done</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(task of tasks; track task.id)
+      {
+        <tr
+         [ngSwitch]="task.completed"
+         [ngClass]="{
+           'completed-task': task.completed,
+           'pending-task': !task.completed
+         }"
+         [ngStyle]="{
+           'font-style': task.completed ? 'italic' : 'normal'
+         }"
+        >
+          <td>{{task.id}}</td>
+          <td><input type="checkbox" [(ngModel)]="task.completed" (change)="toggleComplete(task)"></td>
+          <td>
+            <span *ngIf="editingTaskId !== task.id" (dblclick)="startEdit(task)">
+              {{task.name}}
+            </span>
+            <input 
+              *ngIf="editingTaskId === task.id"
+              type="text" 
+              [(ngModel)]="editingTaskName"
+              (keyup.enter)="saveEdit(task)"
+              (keyup.escape)="cancelEdit()">
+          </td>
+          <td>
+            <input 
+              type="checkbox" 
+              [checked]="task.completed"
+              (change)="toggleComplete(task)">
+          </td>
+          <td>
+            <span *ngIf="editingTaskId !== task.id">
+              <button (click)="startEdit(task)">Edit</button>
+              <button (click)="deleteTask(task.id)">Delete</button>
+            </span>
+            <span *ngIf="editingTaskId === task.id">
+              <button (click)="saveEdit(task)">Save</button>
+              <button (click)="cancelEdit()">Cancel</button>
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
